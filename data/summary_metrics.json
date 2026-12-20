@@ -1,0 +1,28 @@
+{
+  "execution_time_s": 13.57,
+  "breit_wheeler_horizon": {
+    "n_CMB_cm3": 410.738,
+    "E_threshold_mean_CMB_PeV": 0.4116,
+    "lambda_min_2p2PeV_CMB_kpc": 7.07,
+    "lambda_64PeV_CMB_kpc": 38.21,
+    "lambda_64PeV_Galactic_kpc": 37.71,
+    "lambda_115PeV_CMB_kpc": 59.42,
+    "lambda_115PeV_Galactic_kpc": 58.69
+  },
+  "eddington_thresholds": {
+    "E_min_nominal_PeV": 114.98,
+    "posterior_MC_check": 1.0,
+    "posterior_analytic_check": 0.999844,
+    "window_sample_size": 1165
+  },
+  "monte_carlo_ablation": {
+    "total_campaigns_per_scenario": 40000,
+    "full_rule_max_false_refutations": 0,
+    "full_rule_cp95_upper_one_sided": 7.489e-05,
+    "full_rule_power_range_N1000": [
+      0.9549,
+      0.9746
+    ]
+  },
+  "unit_checks": "PASSED"
+}

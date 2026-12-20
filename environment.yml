@@ -1,0 +1,9 @@
+name: pub01-uhe-photon-cutoff
+channels:
+  - conda-forge
+dependencies:
+  - python>=3.10
+  - numpy>=1.24
+  - scipy>=1.11
+  - pandas>=2.0
+  - matplotlib>=3.6

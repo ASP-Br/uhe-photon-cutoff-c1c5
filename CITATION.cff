@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, dataset, or statistical protocol, please cite it using the metadata below."
+title: "Controlling Eddington Bias and Multi-Field Gamma-Gamma Attenuation in Searches for Sharp PeV-EeV Photon Spectral Cutoffs"
+type: software
+authors:
+  - family-names: "Peneluc"
+    given-names: "Albert Santos"
+    orcid: "https://orcid.org/0009-0002-1623-8235"
+    affiliation: "Independent Researcher"
+version: "1.0.0"
+date-released: "2026-12-20"
+license: MIT
+repository-code: "https://github.com/ASP-Br/uhe-photon-cutoff-c1c5"
+doi: "10.5281/zenodo.25442806"
+keywords:
+  - ultra-high-energy photons
+  - Eddington bias
+  - Breit-Wheeler attenuation
+  - astroparticle physics

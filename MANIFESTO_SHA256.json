@@ -1,0 +1,135 @@
+{
+  "package": "uhe-photon-cutoff-c1c5",
+  "version": "1.0.0",
+  "generated_utc": "2026-12-20",
+  "license": "MIT",
+  "doi": "10.5281/zenodo.25442806",
+  "file_count": 25,
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 218,
+      "sha256": "9de814efdd12c6bb7d97b33d365a4f007691a3dee0ab5303eb4e1c0e831e5bde"
+    },
+    {
+      "path": ".zenodo.json",
+      "bytes": 1013,
+      "sha256": "1a6d80b720207762dbf80098903d396ae7f22cd3487da02ac865edfc4d85328a"
+    },
+    {
+      "path": "CITATION.cff",
+      "bytes": 711,
+      "sha256": "fb00dec55f21c73556b9d6fb7367d4ef100672629bab63a084edfd84622f0a59"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1078,
+      "sha256": "3d5ee2b592f0a2564c4bc83d001e7ec6e9ff92745ff6ada8df2cd2ea93655256"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6295,
+      "sha256": "9bc3f9b40c62edaf9dc15a475b6ad2e06aaa3aa20cd1bc609e849699d5e81801"
+    },
+    {
+      "path": "data/grade_limiares_eddington.csv",
+      "bytes": 1450,
+      "sha256": "71a262276c65e80c57d8f9e27f49ce8dc3980152edb6f4f5231a88e87baeb85c"
+    },
+    {
+      "path": "data/horizonte_gamma_gamma_multicampo.csv",
+      "bytes": 1032,
+      "sha256": "30d9f1b8122b095733f1219b374bfa486a9880d91126ed1b20135e75b5d36579"
+    },
+    {
+      "path": "data/perfis_observatorios_emin.csv",
+      "bytes": 327,
+      "sha256": "01ed5e4ee51acc3c062c480a20ac1082c1c0b44314ffab9fce0b686d4dbda54e"
+    },
+    {
+      "path": "data/preregistration_pub01.json",
+      "bytes": 889,
+      "sha256": "c07903e0df8344be9902134d7880925fcbad5dc11ede8debc7e53639a5074903"
+    },
+    {
+      "path": "data/simulacao_mc_ablacao_40k.csv",
+      "bytes": 2435,
+      "sha256": "1c0dd35e92f470ae1a7ad2a2b2e6d323e4b687621d2d094c1f58c4a751bdb35c"
+    },
+    {
+      "path": "data/summary_metrics.json",
+      "bytes": 755,
+      "sha256": "bcb910926f6c0ffd0427d00ebbc2fe05e36db67257cc3114da4c2db19f9e2f13"
+    },
+    {
+      "path": "data/tolerancia_poisson_5sigma.csv",
+      "bytes": 84,
+      "sha256": "3019eb283f452bf8c76dcd9e92c442c2b73d14328eee9a65e865e9458d071fd6"
+    },
+    {
+      "path": "environment.yml",
+      "bytes": 155,
+      "sha256": "e00abcde05403b40af37f58cd8ad8965fad3a080df9c12d36cd0aaaf9dc59f15"
+    },
+    {
+      "path": "figures/fig1_horizonte_gg_multicampo.pdf",
+      "bytes": 26686,
+      "sha256": "c7fa1f123b4ca20a3d45aa3b4798bf349cb5441d17822631a52c7725fe91e13d"
+    },
+    {
+      "path": "figures/fig1_horizonte_gg_multicampo.png",
+      "bytes": 295269,
+      "sha256": "7ce3fddfb5b470aefd3b762f850aa2703d0607be19f4f10fff0cfb70fb5f87be"
+    },
+    {
+      "path": "figures/fig2_ablacao_edd_falsa_refutacao.pdf",
+      "bytes": 23446,
+      "sha256": "835fb49fe5b544cfd0c591f7c59dc6360431916bceadc00b2f704f9dc0b474f3"
+    },
+    {
+      "path": "figures/fig2_ablacao_edd_falsa_refutacao.png",
+      "bytes": 160135,
+      "sha256": "80697d5c29ceec3a88417d69e92e88b4eb9b28688dfc197f932f7e663e4d3a89"
+    },
+    {
+      "path": "paper/main.pdf",
+      "bytes": 421985,
+      "sha256": "c78fcced53175fb608e3ce435e053169d7197ca7894c58f00b2ac3758bf2a3a0"
+    },
+    {
+      "path": "paper/main.tex",
+      "bytes": 19732,
+      "sha256": "9c3cda7efd2fccb336bd09d9aec4fc4d995d8c66496c6cd2875e13bbb7004958"
+    },
+    {
+      "path": "paper/references.bib",
+      "bytes": 3302,
+      "sha256": "07c50790e7fdc8f2944b81719c1b3a3556ec99a310f8c57035d8b60512c572a1"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 52,
+      "sha256": "360cc5e72b54ea3c8b7a5ced79b507205b1f2c4cebe49572c271a7b22df2fee5"
+    },
+    {
+      "path": "run_all.py",
+      "bytes": 1477,
+      "sha256": "d2316ec13645ff7152805a0617d3c9465283fe66ec971783d74096814eb4ca5c"
+    },
+    {
+      "path": "src/breit_wheeler_multifield.py",
+      "bytes": 8166,
+      "sha256": "deaf3ea17a18f85ac0c86c9e5e66e0877038ab9358078d457d9b9ac4d9e8025f"
+    },
+    {
+      "path": "src/eddington_threshold_tables.py",
+      "bytes": 3414,
+      "sha256": "7bdd43f26f140204ad04db733728fc7bc5c0da537e9e21f4930cebb63ebe1592"
+    },
+    {
+      "path": "src/mc_ablation_campaigns.py",
+      "bytes": 9519,
+      "sha256": "af1f1d5580d28178bd58a837dea648808f59f8f53f97fc68e2ed0e57148e651a"
+    }
+  ]
+}

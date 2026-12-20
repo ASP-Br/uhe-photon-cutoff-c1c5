@@ -1,0 +1,25 @@
+{
+  "title": "Controlling Eddington Bias and Multi-Field Gamma-Gamma Attenuation in Searches for Sharp PeV-EeV Photon Spectral Cutoffs (Code, Data & Manuscript)",
+  "description": "Reproducible Python suite, Monte Carlo ablation datasets (40,000 campaigns per scenario), multi-component Breit-Wheeler gamma-gamma attenuation tables (CMB + Galactic ISRF + Cosmic Radio Background), and LaTeX manuscript for testing sharp spectral cutoffs in ultra-high-energy (10-200 PeV) astrophysical photon searches.",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Peneluc, Albert Santos",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0002-1623-8235"
+    }
+  ],
+  "keywords": [
+    "ultra-high-energy gamma rays",
+    "PeVatron",
+    "Eddington bias",
+    "Breit-Wheeler pair production",
+    "cosmic microwave background",
+    "interstellar radiation field",
+    "LHAASO",
+    "Pierre Auger Observatory",
+    "astroparticle statistics"
+  ]
+}

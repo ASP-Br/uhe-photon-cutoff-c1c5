@@ -1,5 +1,6 @@
 {
-  "execution_time_s": 13.57,
+  "version": "1.1.0",
+  "execution_time_s": 21.29,
   "breit_wheeler_horizon": {
     "n_CMB_cm3": 410.738,
     "E_threshold_mean_CMB_PeV": 0.4116,
@@ -23,6 +24,19 @@
       0.9549,
       0.9746
     ]
+  },
+  "generalized_cutoffs_and_tails": {
+    "ratio_nominal_z3": 1.7965,
+    "ratio_nominal_z4": 2.1514,
+    "ratio_nominal_z5": 2.5764,
+    "superexp_z3_rate": 0.0005,
+    "superexp_z4_rate": 0.0,
+    "exp_z3_rate": 0.05998,
+    "exp_z4_rate": 0.00618,
+    "exp_z5_rate": 0.0036,
+    "heavy_tail_4sigma_5pct_z3_FP": 0.00095,
+    "heavy_tail_4sigma_5pct_z4_FP": 3e-05,
+    "heavy_tail_4sigma_5pct_z5_FP": 0.00025
   },
   "unit_checks": "PASSED"
 }

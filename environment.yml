@@ -1,4 +1,4 @@
-name: pub01-uhe-photon-cutoff
+name: uhe-photon-cutoff-c1c5
 channels:
   - conda-forge
 dependencies:

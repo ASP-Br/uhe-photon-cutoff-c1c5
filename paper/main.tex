@@ -2,25 +2,25 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage[margin=2.3cm]{geometry}
+\usepackage[margin=2.25cm]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{xcolor}
+\usepackage{xurl}
 \usepackage{hyperref}
 \usepackage{authblk}
-\graphicspath{{../figures/}{figures/}}
 
 \hypersetup{
-colorlinks=true,
-linkcolor=blue!60!black,
-citecolor=blue!60!black,
-urlcolor=blue!60!black
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    citecolor=blue!60!black,
+    urlcolor=blue!60!black
 }
 
-\title{\textbf{Controlling Eddington Bias and Multi-Field $\gamma\gamma$ Attenuation in Searches for Sharp PeV--EeV Photon Spectral Cutoffs}}
+\title{\textbf{Controlling Eddington Bias and Multi-Field $\gamma\gamma$ Attenuation in Searches for Sharp and Smooth PeV--EeV Photon Spectral Cutoffs}}
 
-\author[1]{Albert Santos Peneluc\thanks{ORCID: \href{https://orcid.org/0009-0002-1623-8235}{\texttt{0009-0002-1623-8235}}. E-mail: \texttt{ceo@multiversalschool.com.br}. Reproducible code and Monte Carlo datasets archived at Zenodo: \texttt{DOI: 10.5281/zenodo.25442806}.}}
+\author[1]{Albert Santos Peneluc\thanks{ORCID: \texttt{0009-0002-1623-8235}. E-mail: \texttt{ceo@multiversalschool.com.br}. Reproducible code, CLI screening tool, and Monte Carlo datasets archived at Zenodo: \url{https://doi.org/10.5281/zenodo.25444810}.}}
 \affil[1]{Independent Researcher, Sorocaba, Brazil}
 \date{December 20, 2026}
 
@@ -28,61 +28,62 @@ urlcolor=blue!60!black
 \maketitle
 
 \begin{abstract}
-Searches for ultra-high-energy (UHE, $10\text{--}200\,\text{PeV}$) astrophysical photons bridge the observational gap between multi-PeV Galactic PeVatron detections (reaching $\sim 3.7\,\text{PeV}$) and diffuse upper limits above $200\,\text{PeV}$. Testing whether the cosmic photon spectrum exhibits a sharp intrinsic or propagation-induced cutoff $E_c$ in this regime is severely vulnerable to upward log-normal energy migration (Eddington bias), systematic energy-scale uncertainty, and residual hadronic air-shower contamination. Here we derive a closed-form reconstructed-energy threshold $E_{\min}(z) = E_c \exp[(\Gamma - 1)\sigma^2 + z\sqrt{\sigma^2 + \delta^2}]$ and integrate it into a five-part decision protocol ($C_1\text{--}C_5$) combining $5\sigma$ control-region Poisson background rejection, multi-field Breit--Wheeler $\gamma\gamma \to e^+e^-$ horizon consistency, and independent two-observatory confirmation. Using a benchmark cutoff $E_c = 64\,\text{PeV}$ ($\sigma = 0.15$, $\delta = 0.10$, differential spectral index $\Gamma = 3$, $z = 3$), we show that single events reconstructed between $64$ and $100\,\text{PeV}$ cannot refute the cutoff; a reconstructed energy $E_{\text{rec}} \ge 115.0\,\text{PeV}$ is required. Across $40{,}000$ simulated two-observatory campaigns per scenario ($20\text{ seeds} \times 2{,}000\text{ campaigns}$), the complete $C_1\text{--}C_5$ protocol yields $0/40{,}000$ false refutations (one-sided $95\%$ Clopper--Pearson upper bound $7.49\times 10^{-5}$) while retaining $95.5\%\text{--}97.5\%$ statistical power for $N_\gamma(>10\,\text{PeV}) = 1000$. Removing the Eddington/scale shift inflates false refutations to $30.4\%\text{--}63.1\%$, whereas the naive rule ($E_{\text{rec}} > E_c$) fails in $97.2\%\text{--}98.6\%$ of high-statistics campaigns. Finally, exact Breit--Wheeler integration across the CMB ($T = 2.7255\,\text{K}$), Galactic interstellar radiation field (ISRF), and extragalactic radio backgrounds (minimal CRB and ARCADE~2) demonstrates that $\lambda_{\gamma\gamma}$ in the $64\text{--}115\,\text{PeV}$ window ($37.7\text{--}58.7\,\text{kpc}$) shifts by less than $1.4\%$ relative to a CMB-only calculation, restricting genuine sources to the Milky Way and Magellanic Clouds.
+Searches for ultra-high-energy (UHE, $10\text{--}200\,\text{PeV}$) astrophysical photons bridge the observational gap between multi-PeV Galactic PeVatron detections (reaching $\sim 3.7\,\text{PeV}$) and diffuse upper limits above $200\,\text{PeV}$. Testing whether the cosmic photon spectrum exhibits a sharp or smooth spectral cutoff at characteristic energy $E_c$ is severely vulnerable to upward log-normal energy migration (Eddington bias), systematic energy-scale uncertainty, non-Gaussian detector resolution tails, and residual hadronic air-shower contamination. We derive a universal dimensionless threshold multiplier $E_{\min}(z)/E_c = \exp[(\Gamma - 1)\sigma^2 + z\sqrt{\sigma^2 + \delta^2}]$ applicable across arbitrary energy scales and integrate it into a five-part decision protocol ($C_1\text{--}C_5$) combining $5\sigma$ control-region Poisson background rejection, multi-field Breit--Wheeler $\gamma\gamma \to e^+e^-$ horizon consistency, and independent two-observatory confirmation. At a nominal detector profile ($\sigma = 0.15$, $\delta = 0.10$, $\Gamma = 3$), the multiplier evaluates to $E_{\min}/E_c = 1.796$ ($z=3$), $2.151$ ($z=4$), and $2.576$ ($z=5$), corresponding to $115.0$, $137.7$, and $164.9\,\text{PeV}$ for a benchmark cutoff $E_c = 64\,\text{PeV}$. Across $40{,}000$ simulated two-observatory campaigns per scenario, the complete $C_1\text{--}C_5$ rule ($z=3$) yields $0/40{,}000$ false refutations (one-sided $95\%$ Clopper--Pearson upper bound $7.49\times 10^{-5}$) with $95.5\%\text{--}97.5\%$ power at $N_\gamma(>10\,\text{PeV}) = 1000$, whereas removing the Eddington/scale shift inflates Type-I error to $30.4\%\text{--}63.1\%$ and the naive rule fails in $97.2\%\text{--}98.6\%$ of campaigns. Extending the analysis to smooth astrophysical cutoffs $E^{-\Gamma}\exp[-(E/E_c)^\alpha]$ and non-Gaussian heavy-tailed detector responses ($\sigma_{\text{tail}} \in \{0.45, 0.60\}$), we show that elevating the quantile to $z = 4$ suppresses super-exponential ($\alpha=2$) triggers to $0/40{,}000$, reduces exponential ($\alpha=1$) tail triggers nearly tenfold ($6.00\% \to 0.62\%$), and maintains Type-I error $\le 0.003\%$ even under $5\%$ extreme $4\sigma$ outliers while preserving $90.2\%\text{--}91.5\%$ discovery power. Finally, multi-field Breit--Wheeler integration across the CMB ($T = 2.7255\,\text{K}$), Galactic interstellar radiation field (ISRF), and extragalactic radio backgrounds (minimal CRB and ARCADE~2) demonstrates that $\lambda_{\gamma\gamma}$ shifts by $< 1.4\%$ in the $64\text{--}115\,\text{PeV}$ window ($37.7\text{--}58.7\,\text{kpc}$), confining genuine sources to the Milky Way and Magellanic Clouds.
 \end{abstract}
 
 \section{Introduction}
-Ground-based air-shower arrays such as LHAASO have established the existence of Galactic PeVatrons emitting photons up to several PeV \cite{LHAASO2021arXiv,LHAASO2025PeV}, whereas surface-detector and infill searches at the Pierre Auger Observatory have placed stringent upper limits on the diffuse photon flux above $2\times 10^{17}\,\text{eV}$ ($200\,\text{PeV}$) with zero confirmed photon detections \cite{Auger2022Photons}. Between $10\,\text{PeV}$ and $200\,\text{PeV}$ lies a sparsely sampled window where steep power-law spectra ($dN/dE \propto E^{-\Gamma}$, $\Gamma \approx 3$), finite log-normal shower energy resolution ($\sigma \equiv \sigma_{\ln E} \approx 0.13\text{--}0.25$), systematic energy-scale uncertainty ($\delta \approx 0.07\text{--}0.15$), and overwhelming cosmic-ray hadron backgrounds ($N_{\text{had}}/N_\gamma \gg 10^4$) intersect.
+Ground-based air-shower arrays such as LHAASO have established the existence of Galactic PeVatrons emitting photons up to several PeV \cite{LHAASO2021Nature,LHAASO2025CygX3}, whereas hybrid and surface-detector searches at the Pierre Auger Observatory have placed stringent upper limits on the diffuse photon flux above $2\times 10^{17}\,\text{eV}$ ($200\,\text{PeV}$) with zero confirmed photon detections \cite{Auger2022Photons}. Between $10\,\text{PeV}$ and $200\,\text{PeV}$ lies a sparsely sampled window where steep power-law spectra ($dN/dE \propto E^{-\Gamma}$, $\Gamma \approx 3$), finite log-normal shower energy resolution ($\sigma \equiv \sigma_{\ln E} \approx 0.13\text{--}0.25$), systematic energy-scale uncertainty ($\delta \approx 0.07\text{--}0.15$), and overwhelming cosmic-ray hadron backgrounds ($N_{\text{had}}/N_\gamma \gg 10^4$) intersect.
 
-Testing a sharp upper spectral cutoff hypothesis $H_0: \Phi_\gamma(E_{\text{true}} > E_c) = 0$ in this regime is fundamentally asymmetric: non-detection only tightens upper flux bounds and cannot confirm an intrinsic cutoff, whereas a genuine photon detection above $E_c$ suffices to falsify $H_0$. However, under a steep spectrum below $E_c$, upward energy reconstruction fluctuations---the classical Eddington bias \cite{Eddington1913}---cause true sub-cutoff photons ($E_{\text{true}} \le E_c$) to populate reconstructed bins $E_{\text{rec}} > E_c$ at high rates. Without an explicit posterior correction coupled to background and propagation constraints, isolated muon-poor shower candidates near $60\text{--}100\,\text{PeV}$ frequently generate spurious cutoff refutations.
+Testing an upper spectral cutoff hypothesis $H_0$ at energy $E_c$ in this regime is fundamentally asymmetric: non-detection tightens flux upper bounds without confirming a cutoff, whereas genuine photon detections well above $E_c$ falsify $H_0$. Under a steep spectrum below $E_c$, upward energy reconstruction fluctuations---the classical Eddington bias \cite{Eddington1913}---cause true sub-cutoff photons ($E_{\text{true}} \le E_c$) to populate reconstructed bins $E_{\text{rec}} > E_c$ at high rates. While large collaborations ultimately perform full forward-folded likelihood analyses using detailed air-shower response matrices, there is a practical need for a transparent, closed-form pre-screening and cross-observatory verification protocol that guards against premature cutoff refutations in public catalogs, alerts, and multi-experiment comparisons.
 
-In this work, using $E_c = 64\,\text{PeV}$ as a representative benchmark cutoff inside the $10\text{--}200\,\text{PeV}$ gap, we formulate and validate a pre-registered statistical and astrophysical protocol ($C_1\text{--}C_5$) designed to control the false-refutation rate below $10^{-4}$ while preserving high discovery power.
+In this work, we formulate a scale-invariant dimensionless decision criterion ($E_{\min}/E_c$) embedded within a five-part protocol ($C_1\text{--}C_5$), benchmark it at $E_c = 64\,\text{PeV}$ inside the $10\text{--}200\,\text{PeV}$ gap, and stress-test its statistical performance across sharp kinematic cutoffs, smooth PeVatron exponential and super-exponential cutoffs, and non-Gaussian heavy-tailed detector responses.
 
-\section{Statistical Formulation of the \texorpdfstring{$C_1\text{--}C_5$}{C1-C5} Decision Rule}
+\section{Universal Dimensionless Formulation of the \texorpdfstring{$C_1\text{--}C_5$}{C1-C5} Protocol}
 
-\subsection{Log-Normal Eddington Migration and Scale Uncertainty (\texorpdfstring{$C_1$}{C1})}
-Let true photon energies follow a power-law prior $p(E_{\text{true}}) \propto E_{\text{true}}^{-\Gamma}$ locally below or across $E_c$, equivalently $p(x) \propto \exp[-(\Gamma - 1)x]$ in $x = \ln E_{\text{true}}$. Suppose an air-shower array reconstructs $x_{\text{rec}} = \ln E_{\text{rec}} = x + \Delta_{\text{syst}} + \varepsilon$, where $\varepsilon \sim \mathcal{N}(0, \sigma^2)$ is event-by-event log-normal resolution and $\Delta_{\text{syst}} \sim \mathcal{N}(0, \delta^2)$ is the campaign-level fractional energy-scale systematic uncertainty. Conditioning on $x_{\text{rec}}$ and marginalizing over $\Delta_{\text{syst}}$, the posterior distribution of $x = \ln E_{\text{true}}$ is Gaussian with mean shifted downward by the Eddington bias term $(\Gamma - 1)\sigma^2$ and effective variance $\sigma^2 + \delta^2$:
+\subsection{Scale-Invariant Eddington Migration and Scale Uncertainty (\texorpdfstring{$C_1$}{C1})}
+Let true photon energies follow a power-law prior $p(E_{\text{true}}) \propto E_{\text{true}}^{-\Gamma}$ locally across the transition region, equivalently $p(x) \propto \exp[-(\Gamma - 1)x]$ in $x = \ln E_{\text{true}}$. Suppose an air-shower array reconstructs $x_{\text{rec}} = \ln E_{\text{rec}} = x + \Delta_{\text{syst}} + \varepsilon$, where $\varepsilon \sim \mathcal{N}(0, \sigma^2)$ is event-by-event log-normal resolution and $\Delta_{\text{syst}} \sim \mathcal{N}(0, \delta^2)$ is the campaign-level fractional energy-scale systematic uncertainty. Conditioning on $x_{\text{rec}}$ and marginalizing over $\Delta_{\text{syst}}$, the posterior distribution of $x = \ln E_{\text{true}}$ is Gaussian with mean shifted downward by the Eddington bias term $(\Gamma - 1)\sigma^2$ and effective variance $\sigma^2 + \delta^2$:
 \begin{equation}
-x \,\big|\, x_{\text{rec}} \sim \mathcal{N}\!\left(x_{\text{rec}} - (\Gamma - 1)\sigma^2,\; \sigma^2 + \delta^2\right).
+    x \,\big|\, x_{\text{rec}} \sim \mathcal{N}\!\left(x_{\text{rec}} - (\Gamma - 1)\sigma^2,\; \sigma^2 + \delta^2\right).
 \end{equation}
-Requiring posterior confidence $\mathbb{P}(E_{\text{true}} > E_c \mid E_{\text{rec}}) \ge \Phi(z)$ yields the minimum acceptable reconstructed energy threshold $C_1$:
+Requiring one-sided posterior confidence $\mathbb{P}(E_{\text{true}} > E_c \mid E_{\text{rec}}) \ge \Phi(z)$ yields the universal dimensionless inflation multiplier $C_1$:
 \begin{equation}
-E_{\min}(z) = E_c \,\exp\!\left[(\Gamma - 1)\sigma^2 + z\sqrt{\sigma^2 + \delta^2}\right].
-\label{eq:emin}
+    \frac{E_{\min}(z)}{E_c} = \exp\!\left[(\Gamma - 1)\sigma^2 + z\sqrt{\sigma^2 + \delta^2}\right].
+    \label{eq:emin}
 \end{equation}
-For our nominal benchmark ($E_c = 64\,\text{PeV}$, $\sigma = 0.15$, $\delta = 0.10$, $\Gamma = 3.0$, $z = 3.0$ corresponding to $99.87\%$ one-sided posterior probability), Eq.~\eqref{eq:emin} gives $E_{\min} = 114.98\,\text{PeV}$ ($\approx 115.0\,\text{PeV}$). Varying $\Gamma \in [2.0, 4.0]$ shifts $E_{\min}$ by only $\pm 2.3\%$ ($112.4$ to $117.6\,\text{PeV}$). Table~\ref{tab:profiles} summarizes $E_{\min}$ across representative detector parameterizations.
+Because Eq.~\eqref{eq:emin} depends solely on $(\sigma, \delta, \Gamma, z)$, it applies directly to any cutoff scale $E_c$ from TeV to EeV. For our nominal detector profile ($\sigma = 0.15$, $\delta = 0.10$, $\Gamma = 3.0$), the dimensionless multiplier evaluates to $E_{\min}/E_c = 1.796$ at $z = 3$ ($99.87\%$), $2.151$ at $z = 4$, and $2.576$ at $z = 5$. Evaluated at the $E_c = 64\,\text{PeV}$ benchmark, these correspond to $E_{\min} = 114.98\,\text{PeV}$ ($\approx 115.0\,\text{PeV}$), $137.69\,\text{PeV}$, and $164.89\,\text{PeV}$, respectively. Varying $\Gamma \in [2.0, 4.0]$ shifts $E_{\min}/E_c$ by only $\pm 2.3\%$ ($1.756$ to $1.837$ at $z = 3$). Table~\ref{tab:profiles} summarizes both the dimensionless multipliers and the resulting $E_c = 64\,\text{PeV}$ thresholds across representative air-shower array profiles.
 
 \begin{table}[htbp]
 \centering
-\caption{Minimum reconstructed photon energy $E_{\min}$ required to refute an $E_c = 64\,\text{PeV}$ cutoff at $z = 3$ ($99.87\%$) and $z = 5$ across illustrative air-shower array profiles ($\Gamma = 3.0$).}
+\caption{Universal dimensionless multipliers $E_{\min}(z)/E_c$ and benchmark thresholds for $E_c = 64\,\text{PeV}$ across illustrative air-shower array parameterizations ($\Gamma = 3.0$).}
 \label{tab:profiles}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{lcccc}
+\begin{tabular}{lccccccc}
 \toprule
-Detector Profile (Illustrative Parameterization) & $\sigma_{\ln E}$ & $\delta_{\text{scale}}$ & $E_{\min}(z=3)$ [PeV] & $E_{\min}(z=5)$ [PeV] \\
+Detector Profile (Illustrative) & $\sigma_{\ln E}$ & $\delta_{\text{scale}}$ & $E_{\min}/E_c$ ($z=3$) & $E_{\min}/E_c$ ($z=4$) & $E_{\min}/E_c$ ($z=5$) & $E_{\min}(z=3)$ [PeV] & $E_{\min}(z=4)$ [PeV] \\
 \midrule
-LHAASO-KM2A optimistic ($>1\,\text{PeV}$) & 0.13 & 0.07 & 103.1 & 138.5 \\
-Nominal reference benchmark ($C_1$) & 0.15 & 0.10 & 115.0 & 164.9 \\
-Pierre Auger Infill / SD ($100\,\text{PeV}$ regime) & 0.15 & 0.14 & 123.9 & 186.8 \\
-LHAASO-KM2A conservative ($>10\,\text{PeV}$) & 0.18 & 0.10 & 126.6 & 191.2 \\
-Wide-resolution surface array (Carpet-3 / TAIGA) & 0.25 & 0.12 & 166.6 & 290.2 \\
+LHAASO-KM2A optimistic ($>1\,\text{PeV}$) & 0.13 & 0.07 & 1.611 & 1.867 & 2.164 & 103.1 & 119.5 \\
+Nominal reference benchmark ($C_1$) & 0.15 & 0.10 & 1.796 & 2.151 & 2.576 & 115.0 & 137.7 \\
+Pierre Auger Infill / SD ($100\,\text{PeV}$) & 0.15 & 0.14 & 1.936 & 2.377 & 2.918 & 123.9 & 152.1 \\
+LHAASO-KM2A conservative ($>10\,\text{PeV}$) & 0.18 & 0.10 & 1.979 & 2.431 & 2.987 & 126.6 & 155.6 \\
+Wide-resolution array (Carpet-3 / TAIGA) & 0.25 & 0.12 & 2.604 & 3.436 & 4.534 & 166.6 & 219.9 \\
 \bottomrule
-\end{tabular}}
+\end{tabular}%
+}
 \end{table}
 
 \subsection{Poisson Hadronic Background Budget (\texorpdfstring{$C_2$}{C2}) and Independent Confirmation (\texorpdfstring{$C_4, C_5$}{C4, C5})}
-Let $b = N_{\text{had}}(E_{\text{rec}} \ge E_{\min})\, r_{\text{misID}}$ denote the expected number of misidentified hadronic showers above $E_{\min}$, estimated empirically from off-source or time-scrambled control regions. Criterion $C_2$ requires $p = \mathbb{P}_{\text{Poisson}}(N \ge n_{\text{cand}} \mid b) < 2.867\times 10^{-7}$ ($5\sigma$). Solving for the maximum tolerable background $b_{\max}$ gives $b_{\max} = 2.87\times 10^{-7}$ for $n_{\text{cand}} = 1$, $7.57\times 10^{-4}$ for $n_{\text{cand}} = 2$, $1.20\times 10^{-2}$ for $n_{\text{cand}} = 3$, and $0.131$ for $n_{\text{cand}} = 5$. Because $b < 2.87\times 10^{-7}$ is rarely achievable for a single isolated shower, genuine refutation practically requires $n_{\text{cand}} \ge 2$ and independent confirmation by a second observatory or systematically distinct dataset ($C_4$), documented in a peer-reviewed publication reporting $\sigma$, $\delta$, and hadron rejection ($C_5$).
+Let $b = N_{\text{had}}(E_{\text{rec}} \ge E_{\min})\, r_{\text{misID}}$ denote the expected number of misidentified hadronic showers above $E_{\min}$, estimated empirically from off-source or time-scrambled control regions. Criterion $C_2$ requires $p = \mathbb{P}_{\text{Poisson}}(N \ge n_{\text{cand}} \mid b) < 2.867\times 10^{-7}$ ($5\sigma$). Solving for the maximum tolerable background $b_{\max}$ yields $b_{\max} = 2.87\times 10^{-7}$ for $n_{\text{cand}} = 1$, $7.57\times 10^{-4}$ for $n_{\text{cand}} = 2$, $1.20\times 10^{-2}$ for $n_{\text{cand}} = 3$, and $0.131$ for $n_{\text{cand}} = 5$. Because $b < 2.87\times 10^{-7}$ is rarely achievable for a single isolated shower, genuine refutation practically requires $n_{\text{cand}} \ge 2$ and independent confirmation by a second observatory or systematically distinct dataset ($C_4$), documented in a peer-reviewed publication reporting $\sigma$, $\delta$, and hadron rejection ($C_5$).
 
 \section{Multi-Field Breit--Wheeler \texorpdfstring{$\gamma\gamma$}{gamma-gamma} Attenuation Horizon (\texorpdfstring{$C_3$}{C3})}
 High-energy photons propagating through isotropic background radiation of differential density $n(\epsilon)$ undergo pair production $\gamma\gamma \to e^+e^-$ \cite{BreitWheeler1934,GouldSchreder1967} with inverse mean free path
 \begin{equation}
-\lambda_{\gamma\gamma}^{-1}(E) = \int_0^\infty d\epsilon\, n(\epsilon) \int_{-1}^{+1} d\mu\, \frac{1 - \mu}{2}\,\sigma_{\text{BW}}\!\left(2E\epsilon(1-\mu)\right),
+    \lambda_{\gamma\gamma}^{-1}(E) = \int_0^\infty d\epsilon\, n(\epsilon) \int_{-1}^{+1} d\mu\, \frac{1 - \mu}{2}\,\sigma_{\text{BW}}\!\left(2E\epsilon(1-\mu)\right),
 \end{equation}
 where $\sigma_{\text{BW}}(s) = \frac{3\sigma_T}{16}(1-\beta^2)\big[(3-\beta^4)\ln\frac{1+\beta}{1-\beta} - 2\beta(2-\beta^2)\big]$ for $\beta = \sqrt{1 - 4m_e^2 c^4/s}$ ($s > 4m_e^2 c^4$). Using CODATA~2022 constants, we integrate $\lambda_{\gamma\gamma}(E)$ from $0.3\,\text{PeV}$ to $50\,\text{EeV}$ across four radiation models: (i) CMB alone ($T = 2.7255\,\text{K}$, $n_{\text{CMB}} = 410.74\,\text{cm}^{-3}$, mean threshold $0.4116\,\text{PeV}$); (ii) Galactic solar-neighborhood field combining CMB with a three-component graybody ISRF \cite{VernettoLipari2016} (cold dust $30\,\text{K}$ at $0.25\,\text{eV}\,\text{cm}^{-3}$, warm dust $250\,\text{K}$ at $0.05\,\text{eV}\,\text{cm}^{-3}$, starlight $4000\,\text{K}$ at $0.40\,\text{eV}\,\text{cm}^{-3}$) plus minimal extragalactic radio background; (iii) extragalactic CMB + minimal CRB ($T_B = 0.15\,\text{K}\,(\nu/\text{GHz})^{-2.6}$, $2\,\text{MHz}$ low-frequency cutoff); and (iv) extragalactic CMB + ARCADE~2 upper radio background ($T_B = 24.1\,\text{K}\,(\nu/0.31\,\text{GHz})^{-2.599}$) \cite{Fixsen2011ARCADE2}.
 
 \begin{table}[htbp]
 \centering
-\caption{Multi-field Breit--Wheeler mean free path $\lambda_{\gamma\gamma}$ (in kpc) and survival probabilities $\exp(-d/\lambda_{\gamma\gamma})$ across Galactic Center ($8.2\,\text{kpc}$), Large Magellanic Cloud ($50\,\text{kpc}$), and M31 ($780\,\text{kpc}$) baselines.}
+\caption{Multi-field Breit--Wheeler mean free path $\lambda_{\gamma\gamma}$ (in kpc) and survival probabilities $\exp(-d/\lambda_{\gamma\gamma})$ across Galactic Center ($8.2\,\text{kpc}$), Large Magellanic Cloud ($50\,\text{kpc}$, ARCADE~2), and M31 ($780\,\text{kpc}$, ARCADE~2) baselines.}
 \label{tab:horizon}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{cccccccc}
@@ -97,24 +98,25 @@ $E$ & $\lambda_{\text{CMB}}$ & $\lambda_{\text{Gal (ISRF)}}$ & $\lambda_{\text{C
 64.0  & 38.21   & 37.71   & 38.21   & 38.20   & 0.8046 & 0.2701 & $1.35\times 10^{-9}$ \\
 115.0 & 59.42   & 58.69   & 59.42   & 59.38   & 0.8696 & 0.4308 & $1.97\times 10^{-6}$ \\
 200.0 & 91.55   & 90.45   & 91.53   & 91.40   & 0.9133 & 0.5787 & $1.97\times 10^{-4}$ \\
-1000  & 341.64  & 337.19  & 340.90  & 336.04  & 0.9760 & 0.8617 & $9.82\times 10^{-2}$ \\
-10000 & 2489.71 & 2320.56 & 2342.88 & 1684.36 & 0.9965 & 0.9707 & 0.629 \\
+1000  & 341.65  & 337.20  & 340.91  & 336.05  & 0.9760 & 0.8618 & $9.82\times 10^{-2}$ \\
+10000 & 2489.71 & 2320.56 & 2342.88 & 1684.36 & 0.9965 & 0.9708 & 0.629 \\
 50000 & 10446.5 & 6825.8  & 6870.0  & 2103.8  & 0.9988 & 0.9765 & 0.690 \\
 \bottomrule
-\end{tabular}}
+\end{tabular}%
+}
 \end{table}
 
 As shown in Table~\ref{tab:horizon} and Figure~\ref{fig:horizon}, Galactic ISRF reduces $\lambda_{\gamma\gamma}$ by $17.1\%$ at $0.5\,\text{PeV}$, while ARCADE~2 radio photons suppress $\lambda_{\gamma\gamma}$ by $\sim 5\times$ at $50\,\text{EeV}$. Within the $64\text{--}115\,\text{PeV}$ decision window, CMB absorption dominates: adding ISRF and radio backgrounds changes $\lambda_{\gamma\gamma}$ by less than $1.4\%$ ($37.71$ vs.\ $38.21\,\text{kpc}$ at $64\,\text{PeV}$). Any candidate photon at $64\text{--}115\,\text{PeV}$ associated with an extragalactic source beyond $\sim 200\,\text{kpc}$ (e.g., M31 at $780\,\text{kpc}$, survival $\lesssim 2\times 10^{-6}$) triggers flag $C_3$ as a likely background artifact or non-standard propagation signature.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.98\textwidth]{fig1_horizonte_gg_multicampo.pdf}
+\includegraphics[width=0.98\textwidth]{../figures/fig1_horizonte_gg_multicampo.pdf}
 \caption{(a) Breit--Wheeler photon mean free path $\lambda_{\gamma\gamma}(E)$ from $0.3\,\text{PeV}$ to $50\,\text{EeV}$ across CMB-only, Galactic ISRF, minimal CRB, and ARCADE~2 radiation fields. (b) Photon survival fraction across Galactic Center ($8.2\,\text{kpc}$), LMC ($50\,\text{kpc}$), and M31 ($780\,\text{kpc}$) baselines.}
 \label{fig:horizon}
 \end{figure}
 
-\section{Monte Carlo Validation and Ablation Study}
-We simulate two independent observatories with relative exposures $1.0$ and $0.5$, recording $2\times 10^5$ and $1\times 10^5$ hadronic showers above $30\,\text{PeV}$ per campaign ($E^{-2}$ integral spectrum) with misidentification rates $r_{\text{misID}} \in \{10^{-5}, 10^{-6}, 10^{-7}\}$. True photons above $10\,\text{PeV}$ follow $dN/dE \propto E^{-3}$ with mean counts $N_\gamma(>10\,\text{PeV}) \in \{100, 1000\}$ in Observatory~1. Under the worst-case null hypothesis $H_0$, true photon energies terminate sharply at $E_c = 64\,\text{PeV}$; under the alternative $H_1$, the $E^{-3}$ power law continues unbroken. Each observatory experiences independent campaign-level scale shifts $\Delta_{\text{syst}} \sim \mathcal{N}(0, 0.10^2)$ and event-level resolution $\sigma = 0.15$. We run $20\text{ seeds} \times 2{,}000\text{ campaigns} = 40{,}000\text{ campaigns}$ per scenario, comparing the full $C_1\text{--}C_5$ rule ($E_{\min} = 115.0\,\text{PeV}$) against three single-component ablations ($A_1$: no Eddington/scale shift, threshold $64\,\text{PeV}$; $A_2$: no $5\sigma$ Poisson background test; $A_3$: single-observatory decision) and the naive rule ($E_{\text{rec}} \ge 64\,\text{PeV}$).
+\section{Two-Observatory Monte Carlo Ablation Under a Sharp Cutoff}
+We simulate two independent observatories with relative exposures $1.0$ and $0.5$, recording $2\times 10^5$ and $1\times 10^5$ hadronic showers above $30\,\text{PeV}$ per campaign ($E^{-2}$ integral spectrum) with misidentification rates $r_{\text{misID}} \in \{10^{-5}, 10^{-6}, 10^{-7}\}$. True photons above $10\,\text{PeV}$ follow $dN/dE \propto E^{-3}$ with mean counts $N_\gamma(>10\,\text{PeV}) \in \{100, 1000\}$ in Observatory~1. Under the worst-case sharp null hypothesis $H_0$, true photon energies terminate at $E_c = 64\,\text{PeV}$; under the alternative $H_1$, the $E^{-3}$ power law continues unbroken. Each observatory experiences independent campaign-level scale shifts $\Delta_{\text{syst}} \sim \mathcal{N}(0, 0.10^2)$ and event-level resolution $\sigma = 0.15$. We run $20\text{ seeds} \times 2{,}000\text{ campaigns} = 40{,}000\text{ campaigns}$ per scenario, comparing the full $C_1\text{--}C_5$ rule ($E_{\min} = 115.0\,\text{PeV}$) against three single-component ablations ($A_1$: no Eddington/scale shift, threshold $64\,\text{PeV}$; $A_2$: no $5\sigma$ Poisson background test; $A_3$: single-observatory decision) and the naive rule ($E_{\text{rec}} \ge 64\,\text{PeV}$).
 
 \begin{table}[htbp]
 \centering
@@ -140,30 +142,67 @@ $10^{-7}$ & \textbf{Full $C_1\text{--}C_5$} & \textbf{0} & $0.00000$ ($<7.49\tim
 $10^{-7}$ & $A_1$: No Eddington shift & 25249 & $0.63122 \pm 0.00507$ & $1.0000 \pm 0.0001$ & 1.291 \\
 $10^{-7}$ & Naive ($E_{\text{rec}} > 64\,\text{PeV}$) & 38870 & $0.97175 \pm 0.00173$ & $1.0000 \pm 0.0000$ & 0.338 \\
 \bottomrule
-\end{tabular}}
+\end{tabular}%
+}
 \end{table}
 
-Table~\ref{tab:ablation} and Figure~\ref{fig:ablation} confirm that every component of $C_1\text{--}C_5$ plays a distinct protective role. Notice the counter-intuitive behavior of ablation $A_1$: as hadron rejection improves ($r_{\text{misID}}: 10^{-5} \to 10^{-7}$), the required $5\sigma$ Poisson count threshold drops, allowing true sub-$64\,\text{PeV}$ photons migrating upward via Eddington bias to trigger false refutations in $63.1\%$ of campaigns. Applying the Eddington-shifted threshold $E_{\min} = 115.0\,\text{PeV}$ suppresses this leakage ($0/40{,}000$ events across all six scenarios; Clopper--Pearson \cite{ClopperPearson1934} one-sided $95\%$ upper limit $7.49\times 10^{-5}$) while achieving $95.5\%\text{--}97.5\%$ detection power at $N_\gamma = 1000$ ($0.4\%\text{--}8.7\%$ power in the flux-starved $N_\gamma = 100$ regime, where an unbroken $E^{-3}$ spectrum yields only $\sim 0.76$ true photons above $115\,\text{PeV}$ per campaign).
+Table~\ref{tab:ablation} and Figure~\ref{fig:ablation} confirm that every component of $C_1\text{--}C_5$ plays a distinct protective role. Notice the counter-intuitive behavior of ablation $A_1$: as hadron rejection improves ($r_{\text{misID}}: 10^{-5} \to 10^{-7}$), the required $5\sigma$ Poisson count threshold drops, allowing true sub-$64\,\text{PeV}$ photons migrating upward via Eddington bias to trigger false refutations in $63.1\%$ of campaigns. Applying the Eddington-shifted threshold $E_{\min} = 115.0\,\text{PeV}$ suppresses this leakage ($0/40{,}000$ events across all six scenarios; Clopper--Pearson \cite{ClopperPearson1934} one-sided $95\%$ upper limit $7.49\times 10^{-5}$) while achieving $95.5\%\text{--}97.5\%$ detection power at $N_\gamma = 1000$ ($0.4\%\text{--}8.7\%$ power in the flux-starved $N_\gamma = 100$ regime, ranging from $0.0040$ at $r_{\text{misID}} = 10^{-5}$ to $0.0868$ at $r_{\text{misID}} = 10^{-7}$, where an unbroken $E^{-3}$ spectrum yields only $\sim 0.76$ true photons above $115\,\text{PeV}$ per campaign).
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.98\textwidth]{fig2_ablacao_edd_falsa_refutacao.pdf}
+\includegraphics[width=0.98\textwidth]{../figures/fig2_ablacao_edd_falsa_refutacao.pdf}
 \caption{(a) Type-I false-refutation rate under a sharp $64\,\text{PeV}$ cutoff ($N_\gamma = 1000$, $40{,}000$ campaigns per scenario; zero-event bars plotted at the $2\times 10^{-5}$ display floor below the $7.5\times 10^{-5}$ Clopper--Pearson $95\%$ bound). (b) Statistical power under an unbroken $E^{-3}$ spectrum.}
 \label{fig:ablation}
 \end{figure}
 
-\section{Operational Monitoring Protocol (\texorpdfstring{$N_0\text{--}N_2$}{N0-N2}) and Limitations}
+\section{Smooth Astrophysical Cutoffs and Non-Gaussian Detector Tails}
+Real cosmic accelerators typically exhibit smooth spectral roll-offs, $\Phi(E) \propto E^{-\Gamma}\exp[-(E/E_c)^\alpha]$, where $\alpha = 1$ represents diffusive shock acceleration with an exponential cutoff and $\alpha = 2$ represents a radiation-reaction-limited super-exponential cutoff. Furthermore, real air-shower arrays can exhibit non-Gaussian energy reconstruction outliers caused by shower cores falling near array boundaries or detector saturation. To test protocol robustness beyond ideal Gaussian sharp-cutoff assumptions, we evaluate $40{,}000$ two-observatory campaigns ($r_{\text{misID}} = 10^{-6}$, $N_\gamma = 1000$) via exact conditional Poisson thinning across $z \in \{3, 4, 5\}$ for: (i) sharp, super-exponential ($\alpha = 2$), exponential ($\alpha = 1$), and unbroken spectra; and (ii) two-component Gaussian-mixture energy responses combining core resolution $\sigma = 0.15$ (weight $1 - f_{\text{tail}}$) with heavy outlier tails $\sigma_{\text{tail}} \in \{0.45, 0.60\}$ ($3\sigma$ and $4\sigma$ wider, with contamination fraction $f_{\text{tail}} \in [0\%, 10\%]$).
+
+\begin{table}[htbp]
+\centering
+\caption{Campaign trigger rates across smooth spectral cutoff models and non-Gaussian heavy-tail detector contamination ($r_{\text{misID}} = 10^{-6}$, $N_\gamma(>10\,\text{PeV}) = 1000$, $40{,}000$ campaigns per scenario).}
+\label{tab:generalized}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Physical / Detector Stress-Test Scenario & $P(E_{\text{true}} > E_c)$ & $z=3$ ($115.0\,\text{PeV}$) & $z=4$ ($137.7\,\text{PeV}$) & $z=5$ ($164.9\,\text{PeV}$) \\
+\midrule
+Sharp step cutoff $\Theta(E_c - E)$ (Gaussian core) & $0.00\%$ & $0.000\%$ ($0/40\text{k}$) & $0.000\%$ ($0/40\text{k}$) & $0.000\%$ ($0/40\text{k}$) \\
+Super-exponential cutoff $\exp[-(E/E_c)^2]$ & $0.40\%$ & $0.050\%$ ($20/40\text{k}$) & $0.000\%$ ($0/40\text{k}$) & $0.000\%$ ($0/40\text{k}$) \\
+Exponential PeVatron cutoff $\exp(-E/E_c)$ & $0.71\%$ & $5.998\%$ ($2399/40\text{k}$) & $0.618\%$ ($247/40\text{k}$) & $0.360\%$ ($144/40\text{k}$) \\
+Unbroken power law $E^{-3}$ (discovery power) & $2.44\%$ & $97.220\%$ & $90.232\%$ & $79.975\%$ \\
+\midrule
+Sharp + $5\%$ tail ($\sigma_{\text{tail}} = 0.45 = 3\sigma$) & $0.00\%$ & $0.003\%$ ($1/40\text{k}$) & $0.000\%$ ($0/40\text{k}$) & $0.003\%$ ($1/40\text{k}$) \\
+Sharp + $10\%$ tail ($\sigma_{\text{tail}} = 0.45 = 3\sigma$) & $0.00\%$ & $0.020\%$ ($8/40\text{k}$) & $0.000\%$ ($0/40\text{k}$) & $0.003\%$ ($1/40\text{k}$) \\
+Sharp + $5\%$ extreme tail ($\sigma_{\text{tail}} = 0.60 = 4\sigma$) & $0.00\%$ & $0.095\%$ ($38/40\text{k}$) & $0.003\%$ ($1/40\text{k}$) & $0.025\%$ ($10/40\text{k}$) \\
+Sharp + $10\%$ extreme tail ($\sigma_{\text{tail}} = 0.60 = 4\sigma$) & $0.00\%$ & $1.078\%$ ($431/40\text{k}$) & $0.105\%$ ($42/40\text{k}$) & $0.098\%$ ($39/40\text{k}$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:generalized} and Figure~\ref{fig:universal} reveal two actionable guidelines for experimentalists. First, because a smooth exponential cutoff $\exp(-E/E_c)$ retains $0.71\%$ of its true flux above $E_c$, applying the sharp-cutoff setting $z = 3$ triggers $6.00\%$ of campaigns; upgrading to $z = 4$ ($E_{\min}/E_c = 2.151$) eliminates super-exponential triggers ($0/40{,}000$) and suppresses exponential-tail triggers nearly tenfold to $0.62\%$ while preserving $90.2\%$ discovery power on an unbroken $E^{-3}$ spectrum. Second, under heavy non-Gaussian detector tails, $z = 4$ maintains $0/40{,}000$ false refutations up to $10\%$ contamination at $\sigma_{\text{tail}} = 0.45$ and $0.003\%$ ($1/40{,}000$) at $5\%$ extreme $\sigma_{\text{tail}} = 0.60$ outliers. Note also the discrete Poisson boundary effect visible between $z = 4$ ($b_{\text{sum}} = 0.0142 \Rightarrow n_{\min} = 4$) and $z = 5$ ($b_{\text{sum}} = 0.0099 \Rightarrow n_{\min} = 3$, below $b_{\max}(3) = 0.0120$): when $n_{\min}$ steps down from $4$ to $3$, extreme $4\sigma$ outlier leakage slightly increases from $1/40\text{k}$ to $10/40\text{k}$, underscoring why $z = 4$ provides the optimal balance of tail immunity and statistical power.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig3_universal_dimensionless_and_cutoffs.pdf}
+\caption{(a) Universal dimensionless multiplier $E_{\min}(z)/E_c$ as a function of log-energy resolution $\sigma_{\ln E}$ and scale systematic $\delta$ for $z = 3$ and $z = 4$ ($\Gamma = 3$). (b) Campaign trigger rates comparing sharp, super-exponential ($\alpha=2$), exponential ($\alpha=1$), heavy-tailed ($5\%$ outliers at $\sigma_{\text{tail}} = 0.60$), and unbroken $E^{-3}$ spectra ($40{,}000$ campaigns/scenario).}
+\label{fig:universal}
+\end{figure}
+
+\section{Operational Monitoring (\texorpdfstring{$N_0\text{--}N_2$}{N0-N2}) and Reproducible Tooling}
 For ongoing monitoring of published UHE gamma-ray catalogs (LHAASO, Pierre Auger, Telescope Array, IceTop, Carpet-3, TAIGA, and future SWGO), candidates above $10\,\text{PeV}$ are triaged into three tiers:
 \begin{itemize}
-\item \textbf{Tier $N_0$ ($E_{\text{rec}} \ge 10\,\text{PeV}$):} Log event energy, published $\sigma$ and $\delta$, arrival direction, and control-region background $b$.
-\item \textbf{Tier $N_1$ ($E_{\text{rec}} \ge 30\,\text{PeV}$ or unconfirmed $E_{\text{rec}} \ge E_c$):} Compute experiment-specific $E_{\min}$ via Eq.~\eqref{eq:emin}, verify Galactic/Magellanic horizon compatibility ($C_3$), and hold as an alert pending replication.
-\item \textbf{Tier $N_2$ ($C_1\text{--}C_5$ all satisfied):} Declare statistically controlled refutation of the sharp cutoff $E_c$.
+    \item \textbf{Tier $N_0$ ($E_{\text{rec}} \ge 10\,\text{PeV}$):} Log event energy, published $\sigma$ and $\delta$, arrival direction, and control-region background $b$.
+    \item \textbf{Tier $N_1$ ($E_{\text{rec}} \ge 30\,\text{PeV}$ or unconfirmed $E_{\text{rec}} \ge E_c$):} Compute experiment-specific $E_{\min}$ via Eq.~\eqref{eq:emin} (using $z=3$ for sharp cutoffs or $z=4$ for smooth PeVatron cutoffs and heavy-tailed detectors), verify Galactic/Magellanic horizon compatibility ($C_3$), and hold as an alert pending replication.
+    \item \textbf{Tier $N_2$ ($C_1\text{--}C_5$ all satisfied):} Declare statistically controlled refutation of the hypothesized cutoff $E_c$.
 \end{itemize}
-\textbf{Limitations:} Our Monte Carlo assumes Gaussian log-energy tails without non-Gaussian core-saturation outliers; real analyses should substitute the experiment's empirical response matrix above $10\,\text{PeV}$ and control-region $r_{\text{misID}}$ measurements.
+To facilitate immediate adoption, the companion repository includes a lightweight command-line calculator (\texttt{src/cutoff\_cli.py}) that accepts any experiment's $(E_c, \sigma, \delta, \Gamma, z, n_{\text{cand}})$ and outputs $E_{\min}/E_c$, $E_{\min}$, the $5\sigma$ background tolerance $b_{\max}$, and the multi-field $\gamma\gamma$ survival horizon. As a scope limitation, while our Gaussian-mixture stress test quantifies outlier resilience, final discovery claims by experimental collaborations should incorporate their full empirical energy-migration matrix and off-source hadron rejection rates above $10\,\text{PeV}$.
 
-\sloppy
 \section*{Data and Code Availability}
-All Python source scripts, pre-registered seed configurations, generated CSV datasets, and figure-rendering pipelines are openly available under the MIT License at Zenodo (\texttt{DOI: 10.5281/zenodo.25442806}) \cite{ZenodoCodePUB01}.
+{\sloppy
+All Python source scripts, CLI screening tools, pre-registered seed configurations, generated CSV datasets, and figure-rendering pipelines are openly available under the MIT License at Zenodo (\url{https://doi.org/10.5281/zenodo.25444810}) \cite{Peneluc2026Zenodo} and GitHub (\url{https://github.com/ASP-Br/uhe-photon-cutoff-c1c5}).\par
+}
 
 \bibliographystyle{unsrt}
 \bibliography{references}

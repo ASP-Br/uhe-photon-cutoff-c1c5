@@ -1,23 +1,28 @@
 {
-  "package_id": "PUB-01-UHE-PHOTON-CUTOFF",
-  "version": "1.0.0",
+  "package_id": "uhe-photon-cutoff-c1c5",
+  "version": "1.1.0",
   "date_utc": "2026-12-20",
   "license": "MIT",
-  "claim_scope": "astroparticle_statistics_and_qed_propagation",
+  "scope": "astroparticle_statistics_and_qed_propagation",
   "constants_edition": "CODATA_2022_scipy_constants",
   "benchmark_cutoff_PeV": 64.0,
   "nominal_detector_profile": {
     "sigma_log_energy": 0.15,
     "delta_scale_syst": 0.1,
     "spectral_index_Gamma": 3.0,
-    "posterior_z_quantile": 3.0,
+    "posterior_z_quantiles_tested": [
+      3.0,
+      4.0,
+      5.0
+    ],
     "poisson_discovery_p": 2.866515718791933e-07
   },
   "monte_carlo_design": {
     "n_seeds": 20,
     "campaigns_per_seed": 2000,
     "total_campaigns_per_scenario": 40000,
-    "seed_offset": 1000,
+    "seed_offset_ablation": 1000,
+    "seed_offset_generalized": 2000,
     "hadron_counts_above_30PeV": [
       200000,
       100000
@@ -34,6 +39,23 @@
     "photon_counts_above_10PeV": [
       100,
       1000
+    ],
+    "spectral_cutoff_models": [
+      "sharp",
+      "superexp_alpha2",
+      "exp_alpha1",
+      "unbroken"
+    ],
+    "nongaussian_tail_sigmas": [
+      0.45,
+      0.6
+    ],
+    "nongaussian_tail_fractions": [
+      0.0,
+      0.01,
+      0.03,
+      0.05,
+      0.1
     ]
   }
 }

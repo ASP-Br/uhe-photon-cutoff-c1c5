@@ -13,11 +13,11 @@ License: MIT
 import os
 import math
 import numpy as np
+
+# np.trapz was renamed np.trapezoid in NumPy 2.0; evaluate the fallback lazily
+_trapezoid = getattr(np, "trapezoid", None) or np.trapz
 import pandas as pd
 from scipy import constants as C
-
-# np.trapz was renamed np.trapezoid in NumPy 2.0; identical trapezoidal rule
-_trapz = getattr(np, "trapezoid", None) or np.trapz
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -48,7 +48,7 @@ def blackbody_density(eps_ev: np.ndarray, temp_k: float) -> np.ndarray:
 
 def graybody_normalized(eps_ev: np.ndarray, temp_k: float, target_u_ev_cm3: float) -> np.ndarray:
     raw = blackbody_density(eps_ev, temp_k)
-    u_raw = _trapz(raw * eps_ev, eps_ev) / 1e6
+    u_raw = _trapezoid(raw * eps_ev, eps_ev) / 1e6
     return raw * (target_u_ev_cm3 / u_raw)
 
 
@@ -70,8 +70,8 @@ def cosmic_radio_density(eps_ev: np.ndarray, model: str = "crb_min") -> np.ndarr
 def mean_free_path_kpc(e_pev: float, eps_ev: np.ndarray, mu_grid: np.ndarray, n_field: np.ndarray) -> float:
     e_ev = e_pev * 1.0e15
     s_mat = 2.0 * e_ev * eps_ev[:, None] * (1.0 - mu_grid[None, :])
-    ang_kernel = _trapz(0.5 * (1.0 - mu_grid) * sigma_breit_wheeler(s_mat), mu_grid, axis=1)
-    inv_lambda_m = _trapz(n_field * ang_kernel, eps_ev)
+    ang_kernel = _trapezoid(0.5 * (1.0 - mu_grid) * sigma_breit_wheeler(s_mat), mu_grid, axis=1)
+    inv_lambda_m = _trapezoid(n_field * ang_kernel, eps_ev)
     return float((1.0 / inv_lambda_m) / KPC_M)
 
 
@@ -88,8 +88,8 @@ def main(base_dir: str) -> dict:
     n_crb_min = cosmic_radio_density(eps, "crb_min")
     n_crb_arc = cosmic_radio_density(eps, "arcade2")
 
-    n_cmb_cm3 = float(_trapz(n_cmb, eps) / 1e6)
-    e_th_mean_pev = float((ME_EV ** 2) / (_trapz(n_cmb * eps, eps) / _trapz(n_cmb, eps)) / 1e15)
+    n_cmb_cm3 = float(_trapezoid(n_cmb, eps) / 1e6)
+    e_th_mean_pev = float((ME_EV ** 2) / (_trapezoid(n_cmb * eps, eps) / _trapezoid(n_cmb, eps)) / 1e15)
 
     energies_pev = [0.5, 1.0, 2.2, 3.7, 10.0, 30.0, 64.0, 100.0, 115.0, 200.0, 1000.0, 5000.0, 10000.0, 50000.0]
     rows = []
